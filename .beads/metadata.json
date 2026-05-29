@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "server",
+  "dolt_database": "agent_memory_demo",
+  "project_id": "8c215d11-acff-4723-9ea7-fd73361bf0c7"
+}
