@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Backgrounds */
+  --bg-base:     linear-gradient(160deg, #F8F9FB 0%, #FFFFFF 50%, #F4F6F9 100%);
+  --bg-surface:  rgba(255, 255, 255, 0.80);
+  --bg-elevated: rgba(255, 255, 255, 0.95);
+  --bg-overlay:  rgba(248, 249, 251, 0.90);
+
+  /* Borders */
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+
+  /* Typography */
+  --text-primary:   #111827;
+  --text-secondary: #4B5563;
+  --text-muted:     #9CA3AF;
+
+  /* Brand — Couchbase red */
+  --accent:       #EA2328;
+  --accent-hover: #C81D22;
+  --accent-glow:  rgba(234, 35, 40, 0.10);
+
+  /* Semantic */
+  --success:     #10B981;
+  --success-bg:  rgba(16, 185, 129, 0.08);
+  --danger:      #EF4444;
+  --danger-bg:   rgba(239, 68, 68, 0.08);
+  --warning:     #F59E0B;
+  --warning-bg:  rgba(245, 158, 11, 0.09);
+  --info:        #3B82F6;
+  --info-bg:     rgba(59, 130, 246, 0.08);
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-lg:  0 8px 32px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  background: var(--bg-base);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: rgba(0, 0, 0, 0.12); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.22); }
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white px-5 py-2 rounded-xl font-semibold text-sm transition-all shadow-sm;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-accent-hover shadow-md -translate-y-px;
+    box-shadow: 0 4px 16px rgba(234, 35, 40, 0.32);
+  }
+  .btn-primary:active:not(:disabled) { @apply translate-y-0; }
+  .btn-primary:disabled { @apply opacity-40 cursor-not-allowed; }
+
+  .card {
+    @apply bg-white border border-[var(--border)] rounded-2xl shadow-sm;
+  }
+
+  .input-base {
+    @apply bg-white border-2 border-gray-100 rounded-xl px-4 py-2 text-sm outline-none transition-all focus:border-accent/30 focus:ring-4 focus:ring-accent/5;
+  }
+}
