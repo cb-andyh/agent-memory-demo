@@ -1,0 +1,18 @@
+services:
+  couchbase:
+    image: couchbase/server:enterprise-8.0.1
+    container_name: couchbase-server
+    ports:
+      - "8091-8097:8091-8097"
+      - "11210-11211:11210-11211"
+    volumes:
+      - couchbase_data:/opt/couchbase/var
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8091/ui/index.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  couchbase_data:
