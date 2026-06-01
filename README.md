@@ -1,77 +1,70 @@
 # Agent Memory Demo
 
-This repository is a hands-on lab demonstration showing how to add persistent agentic memory to an LLM application using Couchbase as a backend.
+A side-by-side chat demo showing the difference between a stateless LLM and one augmented with persistent, semantically-searchable memory backed by Couchbase.
 
-## Architecture
-- **Backend:** FastAPI (Python) using direct REST requests to the `agentmem` server.
-- **Frontend:** Next.js (React) with a transparency panel showing recalled context.
+## Services
+
+| Service | Description | Port |
+|---|---|---|
+| Couchbase | Vector database (Docker) | 8091 |
+| Backend | FastAPI API server | 8000 |
+| Frontend | Next.js web app | 3000 |
+| AgentMemory Server | Memory API (separate) | 8080 |
 
 ## Prerequisites
-1. **AgentMem Server:** Ensure the `agentmem` server is running (usually on `http://localhost:8080`).
-2. **OpenAI API Key:** You'll need an `OPENAI_API_KEY`.
+
+- Docker Desktop
+- Python 3.12+
+- Node.js 18+
+- OpenAI API key
 
 ## Setup
 
-### 0. Database & AgentMemory Server (Docker)
-The easiest way to get started is using Docker to run both Couchbase and the AgentMemory server.
+### 1. Start Couchbase
 
-1. Ensure you have an `OPENAI_API_KEY` in your environment.
-2. Run the compose file:
-   ```bash
-   export OPENAI_API_KEY=sk-...
-   docker-compose up -d
-   ```
-3. **Couchbase Setup:**
-   - Visit `http://localhost:8091`.
-   - Login with `Administrator` / `password`.
-   - Create a bucket named `ams`.
-   - Create a Primary Index (for testing): `CREATE PRIMARY INDEX ON ams;` in the Query Workbench.
-   - Note: In a real app, AgentMemory will manage its own FTS indexes.
+```bash
+docker-compose up -d
+```
 
-### 1. Backend
+Once running, open **http://localhost:8091** and complete cluster setup:
+
+1. Click **Setup New Cluster**
+2. Set username `admin` and password `AgentDemo1!`
+3. Accept terms → **Finish With Defaults**
+4. Go to **Buckets** → **Add Bucket**, name it `ams`
+
+### 2. Backend
+
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Create a `.env` file in the `backend` folder:
-```env
-OPENAI_API_KEY=sk-...
-AMS_URL=http://localhost:8080
-```
+Copy and configure the environment file:
 
-Start the backend:
 ```bash
-uvicorn main:app --reload
+cp .env-sample .env
 ```
 
-### 2. Frontend
+Set `OPENAI_API_KEY` in `.env`, then start the server:
+
+```bash
+uvicorn main:app --reload --port 8000
+```
+
+### 3. Frontend
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Visit `http://localhost:3000` to start the demo.
+Open **http://localhost:3000**.
 
-## Lab Guide: The "Aha" Moment
+## Notes
 
-1. **Standard Mode:**
-   - Chat with the assistant. Tell it something personal: *"I'm planning a trip to Tokyo in October."*
-   - Clear the session or refresh.
-   - Ask: *"When am I going to Tokyo?"* -> The model won't know because it lacks long-term memory.
-
-2. **Agent Memory Mode:**
-   - Switch to **Agent Memory** mode.
-   - Ask the same question: *"I'm planning a trip to Tokyo in October."*
-   - Observe the "Recalled Context" panel on the right.
-   - Start a new session or refresh.
-   - Ask: *"When am I going to Tokyo?"*
-   - **The Aha Moment:** The model now correctly identifies October because it recalled the previous conversation from Couchbase.
-
-3. **Manual Injection:**
-   - Use the "Seed Memory" panel to manually inject a fact: *"User is allergic to peanuts."*
-   - Ask the chat: *"What should I avoid eating?"*
-   - Observe the immediate relevance gain from injected memory.
+- **Chat — No Memory** works immediately after setup.
+- **Chat — With Memory** requires the AgentMemory Server running on `localhost:8080`. See `AMS_URL` in `backend/.env`.
