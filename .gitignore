@@ -2,3 +2,19 @@
 # Dolt database files (added by bd init)
 .dolt/
 *.db
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Node.js / Next.js
+node_modules/
+.next/
+
+# Environment variables
+.env
